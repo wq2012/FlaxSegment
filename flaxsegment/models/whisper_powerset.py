@@ -105,7 +105,7 @@ class WhisperAudioEncoder(nn.Module):
         )
         t_len = h.shape[1]
         pos_idx = jnp.arange(t_len, dtype=jnp.int32) % self.max_source_positions
-        h = h + pos_emb[pos_idx][None, :, :]
+        h = h + jnp.asarray(pos_emb)[pos_idx][None, :, :]
         h = nn.Dropout(rate=self.dropout)(h, deterministic=deterministic)
 
         for idx in range(self.num_layers):
