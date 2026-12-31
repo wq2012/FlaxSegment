@@ -1,0 +1,56 @@
+name: fbank_conformer_small_permissive
+audio:
+  sample_rate: 16000
+  chunk_duration_sec: 10.0
+  frame_stride_samples: 320
+  n_fft: 512
+  win_length: 400
+  hop_length: 160
+  n_mels: 80
+  fmin: 20.0
+  fmax: 7600.0
+  eps: 1.0e-6
+model:
+  architecture: fbank_conformer_small
+  num_powerset_classes: 7
+  max_speakers_per_chunk: 3
+  max_active_speakers: 2
+  enable_scd_head: true
+  d_model: 192
+  num_layers: 4
+  num_heads: 4
+  conv_kernel_size: 15
+  ffn_expansion: 4
+  subsampling_channels: 32
+  head_hidden_dim: 192
+  dropout: 0.1
+  causal: false
+loss:
+  mode: powerset_ce
+  pit_powerset: false
+  focal_gamma: 0.0
+  overlap_class_weight: 1.0
+  scd_loss_weight: 0.0
+  boundary_consistency_weight: 0.0
+data:
+  license_tier: permissive
+  train_shard_glob: train_shard_*.npz
+  dev_shard_glob: dev_shard_*.npz
+  augment_gain_db: 6.0
+  augment_noise_prob: 0.3
+  augment_noise_std_max: 0.015
+  augment_polarity_prob: 0.5
+train:
+  seed: 102
+  total_steps: 40000
+  batch_size: 64
+  steps_per_loop: 10
+  learning_rate: 5.0e-4
+  min_learning_rate: 1.0e-5
+  warmup_steps: 2000
+  weight_decay: 1.0e-2
+  grad_clip_norm: 5.0
+  ema_decay: 0.999
+  log_every_steps: 200
+  eval_every_steps: 2000
+  save_every_steps: 2000

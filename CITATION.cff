@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "FlaxSegment: Open-Source Apache-2.0 Speaker Segmentation and Speaker Change Detection in JAX/Flax"
+message: "If you use FlaxSegment or its pretrained models in your research or applications, please cite this software."
+type: software
+version: "0.1.0"
+authors:
+  - family-names: Wang
+    given-names: Quan
+    orcid: "https://orcid.org/0000-0001-7396-0835"
+repository-code: "https://github.com/wq2012/FlaxSegment"
+url: "https://github.com/wq2012/FlaxSegment"
+license: Apache-2.0
+keywords:
+  - speaker segmentation
+  - speaker diarization
+  - speaker change detection
+  - voice activity detection
+  - overlapped speech detection
+  - powerset segmentation
+  - conformer
+  - jax
+  - flax
+  - onnx
+  - pytorch
