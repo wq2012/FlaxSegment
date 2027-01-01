@@ -83,6 +83,23 @@ python scripts/export_model.py \
   --output-dir runs/smoke_test/export
 ```
 
+## Pretrained Model Collection (Apache-2.0, Zero-Token)
+
+All 8 clean-room checkpoints below are trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity ($\le 2.7 \times 10^{-5}$ max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
+
+| Model | Arch | Data Tier / Loss | Params | ONNX FP32 / INT8 | Dev PIT Acc | Dev VAD F1 | Dev OSD F1 | Dev SCD@250ms | ONNX 2T Speed | INT8 Argmax Agree |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`whisper_tiny_enc_powerset_permissive`** | `whisper_enc_powerset` | Tier-1 / Focal+SCD | 10.03M | 39.06 / 13.74 MB | **83.07%** | **96.68%** | 72.18% | **63.95%** | 13.5× RT | 89.6% *(use FP32)* |
+| **`eres2_conformer_seg_permissive`** | `eres2_conformer_seg` | Tier-1 / Focal+SCD | 6.14M | 24.43 / **8.08 MB** | 80.21% | 96.52% | **73.30%** | 60.57% | 20.8× RT | **99.6%** |
+| **`fbank_conformer_base_focal_scd`** | `fbank_conformer_base` | Tier-1 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 80.37% | 96.09% | 72.61% | 61.11% | 13.2× RT | 99.0% |
+| `fbank_conformer_base_permissive` | `fbank_conformer_base` | Tier-1 / CE | 9.35M | 36.66 / 10.25 MB | 77.71% | 95.39% | 68.09% | 25.26% | 10.9× RT | **100.0%** |
+| `fbank_conformer_base_extended_ccby` | `fbank_conformer_base` | Tier-2 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 77.40% | 95.97% | 66.63% | 54.80% | 22.4× RT | 99.2% |
+| `fbank_conformer_small_permissive` | `fbank_conformer_small` | Tier-1 / CE | 3.59M | 14.67 / **4.59 MB** | 76.63% | 95.69% | 65.61% | 22.84% | 32.6× RT | 99.6% |
+| `sincnet_bilstm_permissive` | `sincnet_bilstm` | Tier-1 / CE | **1.47M** | **5.64 / 5.51 MB** | 77.36% | 95.65% | 62.40% | 22.85% | **43.0× RT** | 99.4% |
+| `fbank_conformer_causal_permissive` *(0-lookahead)* | `fbank_conformer_causal` | Tier-1 / CE | 3.97M | 16.12 / 5.02 MB | 68.21% | 94.04% | 57.01% | 22.37% | 24.1× RT | 99.8% |
+
+> **Quantization note:** All pure Fbank/SincNet/ERes2Net backbones quantize cleanly to dynamic INT8 (`>= 99.0%` framewise argmax agreement vs FP32). For `whisper_tiny_enc_powerset_permissive`, prefer FP32 (`model.safetensors` or `model_fp32.onnx`) due to higher dynamic-range sensitivity in pretrained Whisper attention projections.
+
 ## Testing
 
 ```bash
