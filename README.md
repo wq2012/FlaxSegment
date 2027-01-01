@@ -1,5 +1,6 @@
 # FlaxSegment
 
+[![Python package](https://github.com/wq2012/FlaxSegment/actions/workflows/python-app.yml/badge.svg)](https://github.com/wq2012/FlaxSegment/actions/workflows/python-app.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![PyPI Version](https://img.shields.io/pypi/v/flaxsegment.svg)](https://pypi.org/project/flaxsegment/)
 [![Hugging Face Collection](https://img.shields.io/badge/Hugging_Face-FlaxSegment_Collection-yellow.svg)](https://huggingface.co/collections/wq2012/flaxsegment)
