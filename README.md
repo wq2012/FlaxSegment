@@ -1,5 +1,9 @@
 # FlaxSegment
 
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![PyPI Version](https://img.shields.io/pypi/v/flaxsegment.svg)](https://pypi.org/project/flaxsegment/)
+[![Hugging Face Collection](https://img.shields.io/badge/Hugging_Face-FlaxSegment_Collection-yellow.svg)](https://huggingface.co/collections/wq2012/flaxsegment)
+
 **FlaxSegment** is an independent, clean-room **Apache-2.0** framework for neural **speaker segmentation**, **voice activity detection (VAD)**, **overlapped speech detection (OSD)**, and **speaker change detection (SCD)** trained in **JAX/Flax** and deployed with **zero-JAX ONNX Runtime** and **standalone PyTorch** inference.
 
 ## Key Features
@@ -31,15 +35,15 @@
 
 ```bash
 # Lightweight zero-JAX ONNX inference
-pip install -e .
+pip install flaxsegment
 
 # With JAX/Flax training support
-pip install -e ".[train]"
+pip install "flaxsegment[train]"
 
 # With standalone PyTorch inference
-pip install -e ".[torch]"
+pip install "flaxsegment[torch]"
 
-# Full development & export environment
+# Full development & export environment (from source)
 pip install -e ".[train,torch,export,dev]"
 ```
 
@@ -50,7 +54,7 @@ pip install -e ".[train,torch,export,dev]"
 ```python
 from flaxsegment import ONNXSegmenter
 
-segmenter = ONNXSegmenter.from_pretrained("path/to/exported_bundle")
+segmenter = ONNXSegmenter.from_pretrained("wq2012/flaxsegment-eres2-conformer", quantized=True)
 result = segmenter.segment_audio("meeting.wav", chunk_duration_sec=10.0, step_duration_sec=1.0)
 
 print(result.to_rttm(uri="meeting"))
@@ -62,7 +66,7 @@ curves = result.to_pyannote_compatible_curves()
 ```python
 from flaxsegment.torch_models import TorchSegmenter
 
-segmenter = TorchSegmenter.from_pretrained("path/to/exported_bundle", device="cpu")
+segmenter = TorchSegmenter.from_pretrained("wq2012/flaxsegment-whisper-tiny-enc-powerset", device="cpu")
 result = segmenter.segment_audio("meeting.wav")
 ```
 
@@ -85,18 +89,18 @@ python scripts/export_model.py \
 
 ## Pretrained Model Collection (Apache-2.0, Zero-Token)
 
-All 8 clean-room checkpoints below are trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity ($\le 2.7 \times 10^{-5}$ max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
+All 8 clean-room checkpoints below are published under [`wq2012/flaxsegment`](https://huggingface.co/collections/wq2012/flaxsegment), trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity ($\le 2.7 \times 10^{-5}$ max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
 
-| Model | Arch | Data Tier / Loss | Params | ONNX FP32 / INT8 | Dev PIT / OSD / SCD | MLS-8 Blind Str / NIST | AMI IHM Blind Str / NIST | ONNX 2T Speed |
+| Hugging Face Repo | Arch | Data Tier / Loss | Params | ONNX FP32 / INT8 | Dev PIT / OSD / SCD | MLS-8 Blind Str / NIST | AMI IHM Blind Str / NIST | ONNX 2T Speed |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`whisper_tiny_enc_powerset_permissive`** *(default)* | `whisper_enc_powerset` | Tier-1 / Focal+SCD | 10.03M | 39.06 / 13.74 MB | **83.07%** / 72.18% / **63.95%** | **12.66% / 8.38%** | **19.07% / 6.22%** | 13.5× RT *(use FP32)* |
-| **`eres2_conformer_seg_permissive`** *(edge INT8)* | `eres2_conformer_seg` | Tier-1 / Focal+SCD | 6.14M | 24.43 / **8.08 MB** | 80.21% / **73.30%** / 60.57% | 14.20% / 9.76% *(13.83% INT8)* | 20.45% / 7.63% | 20.8× RT *(99.6% INT8)* |
-| **`fbank_conformer_base_focal_scd`** | `fbank_conformer_base` | Tier-1 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 80.37% / 72.61% / 61.11% | **12.18% / 7.62%** | 20.98% / 7.79% | 13.2× RT *(99.0% INT8)* |
-| `fbank_conformer_base_permissive` | `fbank_conformer_base` | Tier-1 / CE | 9.35M | 36.66 / 10.25 MB | 77.71% / 68.09% / 25.26% | 13.72% / 9.39% | 22.12% / 8.33% | 10.9× RT *(100% INT8)* |
-| `fbank_conformer_base_extended_ccby` | `fbank_conformer_base` | Tier-2 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 77.40% / 66.63% / 54.80% | 15.03% / 9.86% | 22.67% / 8.45% | 22.4× RT *(99.2% INT8)* |
-| `fbank_conformer_small_permissive` | `fbank_conformer_small` | Tier-1 / CE | 3.59M | 14.67 / **4.59 MB** | 76.63% / 65.61% / 22.84% | 14.62% / 9.78% | 23.62% / 9.51% | 32.6× RT *(99.6% INT8)* |
-| `sincnet_bilstm_permissive` | `sincnet_bilstm` | Tier-1 / CE | **1.47M** | **5.64 / 5.51 MB** | 77.36% / 62.40% / 22.85% | 22.48% / 16.25% | 24.54% / 10.71% | **43.0× RT** *(99.4% INT8)* |
-| `fbank_conformer_causal_permissive` *(0-lookahead)* | `fbank_conformer_causal` | Tier-1 / CE | 3.97M | 16.12 / 5.02 MB | 68.21% / 57.01% / 22.37% | 26.72% / 20.61% | 33.81% / 20.34% | 24.1× RT *(99.8% INT8)* |
+| **[`wq2012/flaxsegment-whisper-tiny-enc-powerset`](https://huggingface.co/wq2012/flaxsegment-whisper-tiny-enc-powerset)** *(default)* | `whisper_enc_powerset` | Tier-1 / Focal+SCD | 10.03M | 39.06 / 13.74 MB | **83.07%** / 72.18% / **63.95%** | **12.66% / 8.38%** | **19.07% / 6.22%** | 13.5× RT *(use FP32)* |
+| **[`wq2012/flaxsegment-eres2-conformer`](https://huggingface.co/wq2012/flaxsegment-eres2-conformer)** *(edge INT8)* | `eres2_conformer_seg` | Tier-1 / Focal+SCD | 6.14M | 24.43 / **8.08 MB** | 80.21% / **73.30%** / 60.57% | 14.20% / 9.76% *(13.83% INT8)* | 20.45% / 7.63% | 20.8× RT *(99.6% INT8)* |
+| **[`wq2012/flaxsegment-fbank-conformer-base-focal-scd`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-base-focal-scd)** | `fbank_conformer_base` | Tier-1 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 80.37% / 72.61% / 61.11% | **12.18% / 7.62%** | 20.98% / 7.79% | 13.2× RT *(99.0% INT8)* |
+| [`wq2012/flaxsegment-fbank-conformer-base`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-base) | `fbank_conformer_base` | Tier-1 / CE | 9.35M | 36.66 / 10.25 MB | 77.71% / 68.09% / 25.26% | 13.72% / 9.39% | 22.12% / 8.33% | 10.9× RT *(100% INT8)* |
+| [`wq2012/flaxsegment-fbank-conformer-base-extended-ccby`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-base-extended-ccby) | `fbank_conformer_base` | Tier-2 / Focal+SCD | 9.35M | 36.66 / 10.25 MB | 77.40% / 66.63% / 54.80% | 15.03% / 9.86% | 22.67% / 8.45% | 22.4× RT *(99.2% INT8)* |
+| [`wq2012/flaxsegment-fbank-conformer-small`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-small) | `fbank_conformer_small` | Tier-1 / CE | 3.59M | 14.67 / **4.59 MB** | 76.63% / 65.61% / 22.84% | 14.62% / 9.78% | 23.62% / 9.51% | 32.6× RT *(99.6% INT8)* |
+| [`wq2012/flaxsegment-sincnet-bilstm`](https://huggingface.co/wq2012/flaxsegment-sincnet-bilstm) | `sincnet_bilstm` | Tier-1 / CE | **1.47M** | **5.64 / 5.51 MB** | 77.36% / 62.40% / 22.85% | 22.48% / 16.25% | 24.54% / 10.71% | **43.0× RT** *(99.4% INT8)* |
+| [`wq2012/flaxsegment-fbank-conformer-causal`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-causal) *(0-lookahead)* | `fbank_conformer_causal` | Tier-1 / CE | 3.97M | 16.12 / 5.02 MB | 68.21% / 57.01% / 22.37% | 26.72% / 20.61% | 33.81% / 20.34% | 24.1× RT *(99.8% INT8)* |
 | *Reference: gated `pyannote/segmentation-3.0`* | *SincNet+BiLSTM* | *Multi-corpus (gated)* | *1.47M* | *PyTorch (HF token)* | *—* | *18.50% / 10.23%* | *19.26% / 6.49%* | *—* |
 
 > **Quantization note:** All pure Fbank/SincNet/ERes2Net backbones quantize cleanly to dynamic INT8 (`>= 99.0%` framewise argmax agreement vs FP32). For `whisper_tiny_enc_powerset_permissive`, prefer FP32 (`model.safetensors` or `model_fp32.onnx`) due to higher dynamic-range sensitivity in pretrained Whisper attention projections.
