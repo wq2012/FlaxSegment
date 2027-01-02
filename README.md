@@ -92,7 +92,7 @@ python scripts/export_model.py \
 
 All 8 clean-room checkpoints below are published under [`wq2012/flaxsegment`](https://huggingface.co/collections/wq2012/flaxsegment), trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity (`<= 2.7e-5` max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
 
-| Hugging Face Repo | Arch | Data Tier / Loss | Params | ONNX FP32 / INT8 | Dev PIT / OSD / SCD | MLS-8 Blind Str / NIST | AMI IHM Blind Str / NIST | ONNX 2T Speed |
+| Hugging Face Repo | Arch | Data Tier / Loss | Params ⬇️ | ONNX FP32 / INT8 ⬇️ | Dev PIT / OSD / SCD ⬆️ | MLS-8 Blind Str / NIST ⬇️ | AMI IHM Blind Str / NIST ⬇️ | ONNX 2T Speed ⬆️ |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **[`wq2012/flaxsegment-whisper-tiny-enc-powerset`](https://huggingface.co/wq2012/flaxsegment-whisper-tiny-enc-powerset)** *(default)* | `whisper_enc_powerset` | Tier-1 / Focal+SCD | 10.03M | 39.06 / 13.74 MB | **83.07%** / 72.18% / **63.95%** | **12.66% / 8.38%** | **19.07% / 6.22%** | 13.5× RT *(use FP32)* |
 | **[`wq2012/flaxsegment-eres2-conformer`](https://huggingface.co/wq2012/flaxsegment-eres2-conformer)** *(edge INT8)* | `eres2_conformer_seg` | Tier-1 / Focal+SCD | 6.14M | 24.43 / **8.08 MB** | 80.21% / **73.30%** / 60.57% | 14.20% / 9.76% *(13.83% INT8)* | 20.45% / 7.63% | 20.8× RT *(99.6% INT8)* |
