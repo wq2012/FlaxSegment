@@ -104,6 +104,16 @@ All 8 clean-room checkpoints below are published under [`wq2012/flaxsegment`](ht
 | [`wq2012/flaxsegment-fbank-conformer-causal`](https://huggingface.co/wq2012/flaxsegment-fbank-conformer-causal) *(0-lookahead)* | `fbank_conformer_causal` | Tier-1 / CE | 3.97M | 16.12 / 5.02 MB | 68.21% / 57.01% / 22.37% | 26.72% / 20.61% | 33.81% / 20.34% | 24.1× RT *(99.8% INT8)* |
 | *Reference: gated `pyannote/segmentation-3.0`* | *SincNet+BiLSTM* | *Multi-corpus (gated)* | *1.47M* | *PyTorch (HF token)* | *—* | *18.50% / 10.23%* | *19.26% / 6.49%* | *—* |
 
+**Metrics Guide** (`⬆️` higher is better, `⬇️` lower is better):
+- **`Params ⬇️` / `ONNX FP32 / INT8 ⬇️`**: Model parameter count (millions) and exported ONNX file size in MB for full-precision **FP32** vs. dynamic **INT8** quantized weights.
+- **`Dev PIT / OSD / SCD ⬆️`**: Three held-out validation metrics (in `%`, at 50 Hz / 20 ms frames):
+  - **PIT**: Permutation-Invariant 7-class powerset frame accuracy (`{∅, A, B, C, AB, AC, BC}`, optimal match over all 6 local speaker permutations per 10 s chunk).
+  - **OSD**: Frame-level Overlapped Speech Detection F1 (frames with ≥ 2 simultaneously active speakers).
+  - **SCD**: Event-level Speaker Change Detection F1 via one-to-one greedy matching within a `±250 ms` collar.
+- **`MLS-8 Blind Str / NIST ⬇️`**: End-to-end Diarization Error Rate (**DER %**) on 40 unseen 8-language Multilingual LibriSpeech conversations (`diarizers v2.0.0`, shared `ECAPA-TDNN` speaker encoder, automatic speaker count, no oracle `K`): **Str** = Strict DER (`0.0 s` collar, overlapped speech included) / **NIST** = NIST DER (`±0.25 s` collar, overlapped speech excluded). Parenthetical *(e.g., `13.83% INT8`)* reports Strict DER with INT8 ONNX weights.
+- **`AMI IHM Blind Str / NIST ⬇️`**: Same end-to-end **Strict / NIST DER (%)** protocol on 16 held-out real AMI Meeting Corpus Individual Headset Mix (`IHM` / Mix-Headset) test meetings.
+- **`ONNX 2T Speed ⬆️`**: 2-thread CPU `onnxruntime` throughput as a multiple of real time (`× RT`, measured on 10 s 16 kHz audio; e.g., `20× RT` processes 10 s of audio in 0.5 s). Parenthetical `%` *(e.g., `99.6% INT8`)* is framewise argmax agreement between INT8 and FP32 ONNX predictions.
+
 > **Quantization note:** All pure Fbank/SincNet/ERes2Net backbones quantize cleanly to dynamic INT8 (`>= 99.0%` framewise argmax agreement vs FP32). For `whisper_tiny_enc_powerset_permissive`, prefer FP32 (`model.safetensors` or `model_fp32.onnx`) due to higher dynamic-range sensitivity in pretrained Whisper attention projections.
 
 ## Testing
