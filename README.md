@@ -90,7 +90,7 @@ python scripts/export_model.py \
 
 ## Pretrained Model Collection (Apache-2.0, Zero-Token)
 
-All 8 clean-room checkpoints below are published under [`wq2012/flaxsegment`](https://huggingface.co/collections/wq2012/flaxsegment), trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity ($\le 2.7 \times 10^{-5}$ max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
+All 8 clean-room checkpoints below are published under [`wq2012/flaxsegment`](https://huggingface.co/collections/wq2012/flaxsegment), trained in JAX/Flax strictly on open-source public data (**Tier-1 Permissive**: CC-BY-4.0 / CC0 / Apache-2.0, 167.8 h; **Tier-2 Extended CC-BY**: adds VoxConverse dev CC-BY-4.0, 202.0 h), exported with verified JAX ↔ PyTorch ↔ ONNX FP32 numerical parity (`<= 2.7e-5` max abs diff), and benchmarked on 10 s 16 kHz audio using 2-thread CPU `onnxruntime`.
 
 | Hugging Face Repo | Arch | Data Tier / Loss | Params | ONNX FP32 / INT8 | Dev PIT / OSD / SCD | MLS-8 Blind Str / NIST | AMI IHM Blind Str / NIST | ONNX 2T Speed |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
